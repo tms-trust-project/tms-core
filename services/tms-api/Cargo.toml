@@ -37,6 +37,9 @@ log = "0.4.33"
 log-mdc = "0.1.0"
 time = "0.3.54"
 tms_shared = { path = "../../libs/tms_shared" }
+validators = "0.26.1"
+openidconnect = { version = "4.1.0", default-features = false }
+thiserror = "2.0.24"
 
 #tms_proc_macros = { path = "../libraries/tms_proc_macros"}
 #tracing-subscriber = "0.3.23"

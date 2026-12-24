@@ -6,6 +6,7 @@ pub mod ports;
 pub mod presentation;
 pub mod services;
 pub mod utils;
+pub mod v2;
 
 use axum::extract::FromRef;
 use services::client_service::ClientService;

@@ -46,3 +46,7 @@ impl ExternalIdentityId {
         self.0
     }
 }
+
+#[cfg(test)]
+#[path = "external_identity.test.rs"]
+mod external_identity_test;

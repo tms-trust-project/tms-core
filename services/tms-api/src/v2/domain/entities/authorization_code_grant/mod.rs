@@ -119,3 +119,7 @@ impl AuthorizationCodeGrantId {
         &self.0
     }
 }
+
+#[cfg(test)]
+#[path = "authorization_code_grant.test.rs"]
+mod authorization_code_grant_test;

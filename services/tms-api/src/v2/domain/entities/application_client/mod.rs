@@ -64,3 +64,7 @@ impl RedirectUriId {
         self.0
     }
 }
+
+#[cfg(test)]
+#[path = "application_client.test.rs"]
+mod application_client_test;

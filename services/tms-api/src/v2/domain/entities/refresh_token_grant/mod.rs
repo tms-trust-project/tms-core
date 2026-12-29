@@ -25,3 +25,7 @@ impl RefreshTokenId {
         &self.0
     }
 }
+
+#[cfg(test)]
+#[path = "refresh_token_grant.test.rs"]
+mod refresh_token_grant_test;

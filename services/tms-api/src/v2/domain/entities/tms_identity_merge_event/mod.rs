@@ -16,3 +16,7 @@ impl TmsIdentityMergeEventId {
         self.0
     }
 }
+
+#[cfg(test)]
+#[path = "tms_identity_merge_event.test.rs"]
+mod tms_identity_merge_event_test;

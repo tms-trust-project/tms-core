@@ -63,3 +63,7 @@ impl HashedApplicationClientSecretValue {
         Ok(Self(hasher.hash(secret.into_inner()).await?))
     }
 }
+
+#[cfg(test)]
+#[path = "application_client_secret.test.rs"]
+mod application_client_secret_test;

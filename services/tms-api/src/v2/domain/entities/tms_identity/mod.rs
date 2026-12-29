@@ -40,3 +40,7 @@ impl TmsIdentity {
         self.merged_at.as_ref()
     }
 }
+
+#[cfg(test)]
+#[path = "tms_identity.test.rs"]
+mod tms_identity_test;

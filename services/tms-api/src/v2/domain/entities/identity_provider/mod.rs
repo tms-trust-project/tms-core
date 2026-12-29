@@ -17,3 +17,7 @@ impl IdentityProviderId {
         &self.0
     }
 }
+
+#[cfg(test)]
+#[path = "identity_provider.test.rs"]
+mod identity_provider_test;

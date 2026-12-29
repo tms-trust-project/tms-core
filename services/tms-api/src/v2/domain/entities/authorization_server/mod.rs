@@ -95,3 +95,7 @@ impl ExternalClientSecretId {
 pub enum SecretRef {
     EnvVar(String)
 }
+
+#[cfg(test)]
+#[path = "authorization_server.test.rs"]
+mod authorization_server_test;

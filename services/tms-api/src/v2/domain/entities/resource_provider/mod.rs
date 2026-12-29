@@ -113,3 +113,7 @@ impl ResourceId {
         self.0
     }
 }
+
+#[cfg(test)]
+#[path = "resource_provider.test.rs"]
+mod resource_provider_test;

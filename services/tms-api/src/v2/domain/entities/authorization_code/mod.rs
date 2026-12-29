@@ -26,3 +26,7 @@ impl HashedAuthorizationCodeValue {
         Ok(Self(hasher.hash(code.into_inner()).await?))
     }
 }
+
+#[cfg(test)]
+#[path = "authorization_code.test.rs"]
+mod authorization_code_test;

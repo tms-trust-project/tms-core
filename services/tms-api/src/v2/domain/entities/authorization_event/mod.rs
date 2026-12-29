@@ -32,3 +32,7 @@ pub enum AuthorizationEventOutcome {
     Success,
     Failed { reason: String }
 }
+
+#[cfg(test)]
+#[path = "authorization_event.test.rs"]
+mod authorization_event_test;

@@ -78,3 +78,7 @@ pub enum AccessTokenValidationError {
     #[error("Access token hash does not match the hash of the access token grant")]
     TokenHashMismatch,
 }
+
+#[cfg(test)]
+#[path = "access_token_grant.test.rs"]
+mod access_token_grant_test;

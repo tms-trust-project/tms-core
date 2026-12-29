@@ -18,3 +18,7 @@ pub struct AuthorizationTokenSet {
     access_token: AccessToken,
     refresh_token: RefreshToken,
 }
+
+#[cfg(test)]
+#[path = "access_token.test.rs"]
+mod access_token_test;

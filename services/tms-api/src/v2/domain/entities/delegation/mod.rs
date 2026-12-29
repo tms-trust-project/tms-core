@@ -26,3 +26,7 @@ impl DelegationId {
         self.0
     }
 }
+
+#[cfg(test)]
+#[path = "delegation.test.rs"]
+mod delegation_test;

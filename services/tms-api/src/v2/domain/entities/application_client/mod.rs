@@ -10,6 +10,28 @@ pub struct ApplicationClient {
     enabled: bool,
 }
 
+impl ApplicationClient {
+    pub fn id(&self) -> &ApplicationClientId {
+        &self.id
+    }
+
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    pub fn description(&self) -> &str {
+        &self.description
+    }
+
+    pub fn enabled(&self) -> bool {
+        self.enabled
+    }
+
+    pub fn disabled(&self) -> bool {
+        !self.enabled
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct ApplicationClientId(Uuid);
 
@@ -23,23 +45,6 @@ impl ApplicationClientId {
 pub struct ApplicationClientOwner {
     application_client_id: ApplicationClientId,
     tms_identity_id: TmsIdentityId,
-}
-
-#[derive(Clone, Debug)]
-pub struct ApplicationClientSecret {
-    id: ApplicationClientSecretId,
-    application_client_id: ApplicationClientId,
-    secret_hash: String,
-    description: String,
-}
-
-#[derive(Clone, Debug)]
-pub struct ApplicationClientSecretId(Uuid);
-
-impl ApplicationClientSecretId {
-    pub fn into_inner(&self) -> Uuid {
-        self.0
-    }
 }
 
 #[derive(Clone, Debug)]

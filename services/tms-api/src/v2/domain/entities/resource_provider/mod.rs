@@ -40,6 +40,7 @@ pub struct ResourceServer {
     id: ResourceServerId,
     url: String,
     resource_server_trust_policy: ResourceServerTrustPolicy,
+    resources: Vec<Resource>,
     created_at: Timestamp,
     updated_at: Option<Timestamp>,
 }
@@ -92,6 +93,22 @@ pub struct IdentityAssertionGrant {
 pub struct IdentityAssertionGrantId(Uuid);
 
 impl IdentityAssertionGrantId {
+    pub fn into_inner(&self) -> Uuid {
+        self.0
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Resource {
+    id: ResourceId,
+    name: String,
+    description: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ResourceId(Uuid);
+
+impl ResourceId {
     pub fn into_inner(&self) -> Uuid {
         self.0
     }

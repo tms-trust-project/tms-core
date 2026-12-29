@@ -1,4 +1,8 @@
+pub mod access_token;
 pub mod application_client;
+pub mod application_client_secret;
+pub mod authorization_code;
+pub mod authorization_code_grant;
 pub mod authorization_server;
 pub mod identity_provider;
 pub mod resource_provider;
@@ -6,3 +10,6 @@ pub mod external_identity;
 pub mod tms_identity;
 pub mod authorization_event;
 pub mod delegation;
+pub mod tms_identity_merge_event;
+pub mod access_token_grant;
+pub mod refresh_token_grant;

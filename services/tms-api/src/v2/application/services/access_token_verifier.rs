@@ -78,10 +78,20 @@ impl AccessTokenVerifier {
             return Err(AccessTokenVerificationError::ExternalIdentityDisabled)
         }
 
+        let maybe_linked_external_identities = self.external_identity_repo
+            .fetch_all_for_tms_identity_id(&tms_identity.id())
+            .await;
+
+        let linked_external_identities = match maybe_linked_external_identities {
+            Ok(l) => Ok(l),
+            Err(_) => Err(AccessTokenVerificationError::FetchLinkeedExternalIdentities),
+        }?;
+
         Ok(SecurityContext::new(
             claims.access_token_id().clone(),
             tms_identity.clone(),
             external_identity.clone(),
+            linked_external_identities.clone(),
             claims.application_client_id().clone(),
         ))
     }
@@ -103,6 +113,9 @@ pub enum AccessTokenVerificationError {
 
     #[error("External identity disabled")]
     ExternalIdentityDisabled,
+
+    #[error("Failed to fetch linked external identities")]
+    FetchLinkeedExternalIdentities,
 
     #[error("Access token has been revoked")]
     Revoked,

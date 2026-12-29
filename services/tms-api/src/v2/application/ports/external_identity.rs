@@ -1,6 +1,7 @@
 use thiserror::Error;
 
 use crate::v2::domain::entities::external_identity::{ExternalIdentity, ExternalIdentityId};
+use crate::v2::shared_kernel::identifiers::TmsIdentityId;
 
 #[async_trait::async_trait]
 pub trait ExternalIdentityRepository: Send + Sync {
@@ -8,6 +9,11 @@ pub trait ExternalIdentityRepository: Send + Sync {
         &self,
         id: &ExternalIdentityId,
     ) -> Result<Option<ExternalIdentity>, ExternalIdentityRepositoryError>;
+
+    async fn fetch_all_for_tms_identity_id(
+        &self,
+        tms_identity_id: &TmsIdentityId,
+    ) -> Result<Vec<ExternalIdentity>, ExternalIdentityRepositoryError>;
 }
 
 #[derive(Clone, Debug, Error)]

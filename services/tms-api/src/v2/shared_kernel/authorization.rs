@@ -6,7 +6,8 @@ use crate::v2::domain::entities::tms_identity::TmsIdentity;
 pub struct SecurityContext {
     access_token_id: AccessTokenId,
     tms_identity: TmsIdentity,
-    external_identity: ExternalIdentity,
+    current_external_identity: ExternalIdentity,
+    linked_external_identities: Vec<ExternalIdentity>,
     application_client_id: ApplicationClientId,
 }
 
@@ -14,13 +15,15 @@ impl SecurityContext {
     pub fn new(
         access_token_id: AccessTokenId,
         tms_identity: TmsIdentity,
-        external_identity: ExternalIdentity,
+        current_external_identity: ExternalIdentity,
+        linked_external_identities: Vec<ExternalIdentity>,
         application_client_id: ApplicationClientId,
     ) -> Self {
         Self {
             access_token_id,
             tms_identity,
-            external_identity,
+            current_external_identity,
+            linked_external_identities,
             application_client_id,
         }
     }

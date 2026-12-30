@@ -9,6 +9,24 @@ pub struct TmsIdentityMergeEvent {
     merged_at: Timestamp
 }
 
+impl TmsIdentityMergeEvent {
+    pub fn id(&self) -> &TmsIdentityMergeEventId {
+        &self.id
+    }
+
+    pub fn surviving_identity(&self) -> &TmsIdentityId {
+        &self.surviving_identity
+    }
+
+    pub fn retired_identity(&self) -> &TmsIdentityId {
+        &self.retired_identity
+    }
+
+    pub fn merged_at(&self) -> &Timestamp {
+        &self.merged_at
+    }
+}
+
 pub struct TmsIdentityMergeEventId(Uuid);
 
 impl TmsIdentityMergeEventId {

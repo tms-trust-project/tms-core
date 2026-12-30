@@ -9,6 +9,20 @@ pub struct IdentityProvider {
     authorization_server_ids: HashSet<AuthorizationServerId>,
 }
 
+impl IdentityProvider {
+    pub fn id(&self) -> &IdentityProviderId {
+        &self.id
+    }
+
+    pub fn description(&self) -> &str {
+        &self.description
+    }
+
+    pub fn authorization_server_ids(&self) -> &HashSet<AuthorizationServerId> {
+        &self.authorization_server_ids
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct IdentityProviderId(String);
 

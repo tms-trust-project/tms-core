@@ -10,6 +10,36 @@ pub struct RefreshTokenGrant {
     created_at: Timestamp,
 }
 
+impl RefreshTokenGrant {
+    pub fn id(&self) -> &RefreshTokenGrantId {
+        &self.id
+    }
+
+    pub fn refresh_token_id(&self) -> &RefreshTokenId {
+        &self.refresh_token_id
+    }
+
+    pub fn refresh_token_hash(&self) -> &str {
+        &self.refresh_token_hash
+    }
+
+    pub fn expiration(&self) -> &Timestamp {
+        &self.expiration
+    }
+
+    pub fn revoked(&self) -> bool {
+        self.revoked
+    }
+
+    pub fn revoked_at(&self) -> Option<&Timestamp> {
+        self.revoked_at.as_ref()
+    }
+
+    pub fn created_at(&self) -> &Timestamp {
+        &self.created_at
+    }
+}
+
 pub struct RefreshTokenGrantId(String);
 
 impl RefreshTokenGrantId {

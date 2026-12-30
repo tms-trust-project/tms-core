@@ -13,6 +13,28 @@ pub struct AuthorizationEvent {
     occurred_at: Timestamp,
 }
 
+impl AuthorizationEvent {
+    pub fn id(&self) -> &AuthorizationEventId {
+        &self.id
+    }
+
+    pub fn authorization_server_id(&self) -> &AuthorizationServerId {
+        &self.authorization_server_id
+    }
+
+    pub fn event_type(&self) -> &AuthorizationEventType {
+        &self.event_type
+    }
+
+    pub fn outcome(&self) -> &AuthorizationEventOutcome {
+        &self.outcome
+    }
+
+    pub fn occurred_at(&self) -> &Timestamp {
+        &self.occurred_at
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct AuthorizationEventId(Uuid);
 

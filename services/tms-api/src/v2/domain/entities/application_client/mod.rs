@@ -47,6 +47,16 @@ pub struct ApplicationClientOwner {
     tms_identity_id: TmsIdentityId,
 }
 
+impl ApplicationClientOwner {
+    pub fn application_client_id(&self) -> &ApplicationClientId {
+        &self.application_client_id
+    }
+
+    pub fn tms_identity_id(&self) -> &TmsIdentityId {
+        &self.tms_identity_id
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct RedirectUri {
     id: RedirectUriId,
@@ -54,6 +64,28 @@ pub struct RedirectUri {
     description: Option<String>,
     url: String,
     enabled: bool,
+}
+
+impl RedirectUri {
+    pub fn id(&self) -> &RedirectUriId {
+        &self.id
+    }
+
+    pub fn application_client_id(&self) -> &ApplicationClientId {
+        &self.application_client_id
+    }
+
+    pub fn description(&self) -> Option<&str> {
+        self.description.as_deref()
+    }
+
+    pub fn url(&self) -> &str {
+        &self.url
+    }
+
+    pub fn enabled(&self) -> bool {
+        self.enabled
+    }
 }
 
 #[derive(Clone, Debug)]

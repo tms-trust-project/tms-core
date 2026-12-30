@@ -19,6 +19,44 @@ pub struct Delegation {
     revoked_at: Option<Timestamp>,
 }
 
+impl Delegation {
+    pub fn id(&self) -> &DelegationId {
+        &self.id
+    }
+
+    pub fn granted_by(&self) -> &TmsIdentityId {
+        &self.granted_by
+    }
+
+    pub fn application_client_id(&self) -> &ApplicationClientId {
+        &self.application_client_id
+    }
+
+    pub fn external_identity_id(&self) -> &ExternalIdentityId {
+        &self.external_identity_id
+    }
+
+    pub fn resource_server_id(&self) -> &ResourceServerId {
+        &self.resource_server_id
+    }
+
+    pub fn resource_ids(&self) -> &[ResourceId] {
+        &self.resource_ids
+    }
+
+    pub fn granted_at(&self) -> &Timestamp {
+        &self.granted_at
+    }
+
+    pub fn expires_at(&self) -> Option<&Timestamp> {
+        self.expires_at.as_ref()
+    }
+
+    pub fn revoked_at(&self) -> Option<&Timestamp> {
+        self.revoked_at.as_ref()
+    }
+}
+
 pub struct DelegationId(Uuid);
 
 impl DelegationId {

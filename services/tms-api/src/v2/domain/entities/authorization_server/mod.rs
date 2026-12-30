@@ -66,6 +66,24 @@ pub struct ExternalClient {
     secrets: Vec<ExternalClientSecretId>,
 }
 
+impl ExternalClient {
+    pub fn id(&self) -> &ExternalClientId {
+        &self.id
+    }
+
+    pub fn authorization_server_id(&self) -> &AuthorizationServerId {
+        &self.authorization_server_id
+    }
+
+    pub fn issued_client_id(&self) -> &OauthClientId {
+        &self.issued_client_id
+    }
+
+    pub fn secrets(&self) -> &[ExternalClientSecretId] {
+        &self.secrets
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct ExternalClientId(Uuid);
 
@@ -80,6 +98,20 @@ pub struct ExternalClientSecret {
     id: ExternalClientSecretId,
     description: String,
     secret_reference: SecretRef,
+}
+
+impl ExternalClientSecret {
+    pub fn id(&self) -> &ExternalClientSecretId {
+        &self.id
+    }
+
+    pub fn description(&self) -> &str {
+        &self.description
+    }
+
+    pub fn secret_reference(&self) -> &SecretRef {
+        &self.secret_reference
+    }
 }
 
 #[derive(Clone, Debug)]

@@ -1,0 +1,78 @@
+admins:
+  - issuer: https://tacc.tapis.io/v3/tokens
+    subject: nathandf@tacc
+  - issuer: https://tacc.tapis.io/v3/tokens
+    subject: jstubbs@tacc
+  - issuer: https://tacc.tapis.io/v3/tokens
+    subject: scblack@tacc
+authorization_servers:
+  - name: globus
+    issuer: https://auth.globus.org
+    authorization_endpoint: https://auth.globus.org/v2/oauth2/authorize
+    token_endpoint: https://auth.globus.org/v2/oauth2/token
+    jwks_uri: https://auth.globus.org/jwk.json
+    clients:
+      - description: Globus Oauth2Client for TMS
+        client_id: test
+        client_secrets:
+          - description:
+            secret_reference:
+              env: GLOBUS_OAUTH2_CLIENT_SECRET
+        scopes: openid profile email urn:globus:auth:scope:auth.globus.org:view_identity_set
+  - name: access-ci
+    issuer: https://cilogon.org
+    authorization_endpoint: https://cilogon.org/authorize
+    token_endpoint: https://cilogon.org/oauth2/token
+    jwks_uri: https://cilogon.org/oauth2/certs
+    clients:
+      - description: Globus Oauth2Client for TMS
+        client_id: test
+        client_secrets:
+          - description:
+            secret_reference:
+              env: ACCESS_CI_OAUTH2_CLIENT_SECRET
+        scopes: openid email profile org.cilogon.userinfo
+identity_providers:
+  - id: globus
+    name: Globus
+    config:
+      authorization_server_provisioning_mode: Manual
+      authorization_server_client_provisioning_mode: Manual
+      supported_authorization_servers:
+        - https://auth.globus.org
+  - id: access-ci
+    name: ACCESS CI
+    config:
+      authorization_server_provisioning_mode: Manual
+      authorization_server_client_provisioning_mode: Manual
+      supported_authorization_servers:
+        - https://cilogon.org
+  - id: tacc-tapis
+    name: TACC Tapis
+    config:
+      authorization_server_provisioning_mode: Automatic
+      authorization_server_client_provisioning_mode: Manual
+resource_providers:
+  - id: tacc-tapis
+    name: TACC Tapis
+    approved_application_client_ids:
+      - tms
+    trusted_identity_provider_ids:
+      - tacc-tapis
+    resource_servers:
+      - id: tacc
+        url: "https://..."
+        trust_policy: Inherit # InheritRestricted # InheritExtend # Explicit
+application_clients:
+  - id: tms
+    name: TMS Portal
+    redirect_uris:
+      - http://localhost:8080
+    owners:
+      - issuer: https://tacc.tapis.io/v3/tokens
+        subject: nathandf@tacc
+      - issuer: https://tacc.tapis.io/v3/tokens
+        subject: jstubbs@tacc
+      - issuer: https://tacc.tapis.io/v3/tokens
+        subject: scblack@tacc
+    

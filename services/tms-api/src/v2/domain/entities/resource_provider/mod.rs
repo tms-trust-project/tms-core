@@ -156,7 +156,6 @@ pub struct IdentityAssertionGrant {
     application_client_id: ApplicationClientId,
     granted_by: TmsIdentityId,
     granted_at: Timestamp,
-    revoked: bool,
     revoked_by: Option<TmsIdentityId>,
     revoked_at: Option<Timestamp>,
     created_at: Timestamp,
@@ -185,7 +184,7 @@ impl IdentityAssertionGrant {
     }
 
     pub fn revoked(&self) -> bool {
-        self.revoked
+        self.revoked_at.is_some()
     }
 
     pub fn revoked_by(&self) -> Option<&TmsIdentityId> {

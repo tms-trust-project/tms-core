@@ -27,4 +27,24 @@ impl SecurityContext {
             application_client_id,
         }
     }
+
+    pub fn access_token_id(&self) -> &AccessTokenId {
+        &self.access_token_id
+    }
+
+    pub fn tms_identity(&self) -> &TmsIdentity {
+        &self.tms_identity
+    }
+
+    pub fn current_external_identity(&self) -> &ExternalIdentity {
+        &self.current_external_identity
+    }
+
+    pub fn linked_external_identities(&self) -> &[ExternalIdentity] {
+        &self.linked_external_identities
+    }
+
+    pub fn application_client_id(&self) -> &ApplicationClientId {
+        &self.application_client_id
+    }
 }
